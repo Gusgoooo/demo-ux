@@ -1,30 +1,28 @@
 # demo-ux
 
-让第一次做 Web demo 的同学直接描述业务需求。技能会按产品已有规范选组件、搭页面，再检查交互和第一次使用的主流程。
+复制这一句到你的 agent 聊天框。
 
-## 复制这段话到你的 agent 聊天框
+```text
+帮我全局安装 https://github.com/Gusgoooo/demo-ux
+```
 
-> 请从 https://github.com/Gusgoooo/demo-ux 为当前 agent 安装或更新用户级 demo-ux，并把包内《全局设计约束.md》合并到我的全局指令，保留已有内容、避免重复。现在和以后的 Web 页面及 demo 都自动使用它，由它调用 Design ContextGo 管理组件一致性。已有需求就直接开始，否则问我想做什么 demo。如果无法写入全局设置，请给我可粘贴的规则和设置位置。
+全局安装会把技能放进当前 agent 的用户级技能目录，并把 Web 设计约束合并到它的全局指令。重复安装会更新同一个规则区块，保留其他个人指令。
 
-启用后直接说「做一个活动报名页，让第一次参加的人能选场次并确认报名成功」即可。技能先查看产品已有 Block、组件示例和主题，用 Ant Design v6 或 shadcn/ui 中的一套完成页面。改动后自动运行 Design ContextGo 复查。
+以后直接说「做一个活动报名 demo」即可。技能自动用 Design ContextGo 查看产品已有的 Block、组件示例和主题，用 Ant Design v6 或 shadcn/ui 中的一套完成页面，再复查交互与组件一致性。
 
 [下载完整技能包](https://raw.githubusercontent.com/Gusgoooo/demo-ux/main/dist/demo-ux.zip) · [单文件聊天版](skills/demo-ux/demo-ux.md) · [全局设计约束](skills/demo-ux/全局设计约束.md)
 
 <details>
-<summary>给执行安装的 agent</summary>
+<summary>Agent 安装入口</summary>
 
-1. 按用户消息只处理当前宿主。在支持 Agent Skills 的环境，用宿主安装器把本仓库 `skills/demo-ux/` 安装或更新到用户作用域。使用 skills CLI 时，Codex 的命令如下；Claude Code 用 `claude-code`、Gemini CLI 用 `gemini-cli` 替换 `codex`。安装后核对实际目录中的 `SKILL.md` 和 `scripts/contextgo.mjs`。[skills CLI](https://github.com/vercel-labs/skills)
+收到用户对本仓库的全局安装请求时，获取仓库或解压技能包，在本次安装中同时完成技能安装和规则合并。安装器使用 Python 3.8+ 标准库。在仓库根目录执行下列命令；Claude Code 将末尾参数换为 `claude-code`，Gemini CLI 换为 `gemini-cli`。只处理当前宿主。
 
-   ```sh
-   npx --yes skills@1.9.1 add Gusgoooo/demo-ux --skill demo-ux --agent codex --global --yes
-   ```
+```sh
+python3 -B skills/demo-ux/scripts/install_global.py codex
+```
 
-2. 根据[宿主与指令位置](skills/demo-ux/使用说明.md)确认实际生效的用户级指令文件。对 Markdown 文件可运行下列命令，将占位符换为实际路径。重复运行只更新已管理区块，保留其他个人指令。使用设置面板或其他持久化机制的宿主请用其原生方式合并。无法写入时，在对话中给出规则正文和该宿主支持的保存入口。
+使用 ZIP 或已通过通用技能管理器复制了技能时，从该技能目录执行 `python3 -B scripts/install_global.py codex`，同样选用当前宿主的参数。其他有用户级 Markdown 指令的宿主可用 `custom --skills-dir "<用户级技能父目录>" --instructions-file "<用户级指令文件>"`。已自定义指令文件名的宿主可单独传入 `--instructions-file`。[宿主与指令位置](skills/demo-ux/使用说明.md)
 
-   ```sh
-   python3 "<已安装的技能目录>/scripts/merge_global.py" "<该宿主的用户级指令文件>"
-   ```
-
-3. 读回确认已保存的位置。当前对话直接读取技能入口开始使用；已有任务就继续执行。只支持文本的宿主读取单文件版。Design ContextGo 会在实际产品任务中运行，首次使用且项目尚未安装时通过 npm 获取已验证的版本。
+没有 Python 时，使用宿主自己的文件工具完成这两步，把[规则正文](skills/demo-ux/全局设计约束.md)合并到用户级常驻指令。确认技能入口和规则均可读，再报告全局启用。当前对话直接读取技能开始工作。只提供设置面板的宿主请给出设置位置和可粘贴的规则。
 
 </details>
