@@ -1,0 +1,85 @@
+{
+  "skills": {
+    "design-contextgo": {"entry": "modules/design-contextgo/guide.md"},
+    "impeccable": {"entry": "modules/impeccable/guide.md", "portable": "modules/impeccable/portable.md", "notices": ["modules/impeccable/LICENSE.txt", "modules/impeccable/NOTICE.md"]},
+    "web-design-guidelines": {"entry": "modules/web-design-guidelines/guide.md", "portable": "modules/web-design-guidelines/references/command.md", "notices": ["modules/web-design-guidelines/LICENSE.txt"]},
+    "first-use-check": {"entry": "modules/first-use-check/guide.md"},
+    "emil-design-eng": {"installed": "emil-design-eng"}
+  },
+  "workflow": {"before": ["context-preflight"], "after": ["context-verify"]},
+  "steps": {
+    "context-preflight": {
+      "skill": "design-contextgo", "modes": ["plan", "review", "edit"], "needs": "product",
+      "task": "有产品工作区时先实际执行只读 preflight，对照同产品的主题、Block 和组件示例，确定可复用的来源与已有问题。纯文本时使用提供的资料，并标明检查范围。"
+    },
+    "context-verify": {
+      "skill": "design-contextgo", "modes": ["edit"], "needs": "product",
+      "task": "UI 改动落地后核对实际导入、主题和相关示例，执行全量 govern，与起始报告对照。修复本次引入的问题后重跑，按最后一次实际结果交付。"
+    },
+    "shape": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/shape.md", "modes": ["plan", "edit"], "needs": "brief",
+      "task": "定下使用者、进入条件、关键选择及成功信号。用一句任务和一条可走通的路径把方案交给实现。"
+    },
+    "select-block": {
+      "skill": "impeccable", "read": "references/ui-assembly.md", "modes": ["plan", "edit"], "needs": "brief",
+      "task": "在 Ant Design v6 和 shadcn/ui 中选一套，先为目标页面寻找匹配的现成 Block。把所选 Block 的来源和区域结构交给实现。缺少匹配项时列出所用的库原生布局与控件。"
+    },
+    "build": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/craft-floor.md", "modes": ["edit"], "needs": "brief",
+      "task": "沿用选定骨架与项目术语，直接使用所选库原生控件实现业务流程，接入真实感示例数据和相关状态。把实际骨架来源、组件导入和改动文件交给评审。"
+    },
+    "critique": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/critique-rubric.md", "modes": ["plan", "review", "edit"], "needs": "surface",
+      "task": "检查主操作是否容易找到，用户能否理解下一步与操作结果，指出对完成任务影响最大的具体问题。静态代码只能支持代码层判断。"
+    },
+    "extract": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/extract.md", "modes": ["plan", "review", "edit"], "needs": "comparable",
+      "task": "对照同一含义的控件、名称、间距和状态，统一到所选库已有的组件、变体和 token。保持页面直接组合库组件，复查同一模式的调用处。"
+    },
+    "harden": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/harden.md", "modes": ["plan", "review", "edit"], "needs": "surface",
+      "task": "围绕当前任务检查等待、失败恢复、权限和数据边界中实际相关的分支，让用户知道发生了什么以及下一步。"
+    },
+    "ui-audit": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/audit.md", "modes": ["plan", "review", "edit"], "needs": "surface",
+      "task": "用实际材料核对主题、token 使用和响应式布局等技术质量。把表单、焦点等交互细则交由 Vercel 检查，同一个问题合并报告。"
+    },
+    "web-review": {
+      "skill": "web-design-guidelines", "read": "modules/web-design-guidelines/references/command.md", "modes": ["plan", "review", "edit"], "needs": "web-code",
+      "task": "对照骨架来源与关键控件的实际导入，按 Vercel 原版规则检查主流程中的表单、键盘、焦点与反馈，保留文件及行号。"
+    },
+    "try-task": {
+      "skill": "first-use-check", "modes": ["plan", "review", "edit"], "needs": "brief",
+      "task": "把主任务和相关异常转为一次无提示试用。有真实观察就记录结果，否则交付可以直接交给同事的试用任务卡。"
+    },
+    "motion-basics": {
+      "skill": "impeccable", "read": "modules/impeccable/reference/animate.md", "modes": ["plan", "review", "edit"], "needs": "surface",
+      "task": "检查操作反馈、过渡能否被打断、减少动态效果的偏好及高频动作的等待成本。"
+    },
+    "motion-detail": {
+      "skill": "emil-design-eng", "fallback": "motion-basics", "modes": ["plan", "review", "edit"], "needs": "surface",
+      "task": "用已安装的 Emil Design Engineering 检查点按反馈、浮层和连续操作的手感，将具体建议交给代码复核。"
+    }
+  },
+  "recipes": {
+    "first-demo": {"when": "只有想法、需求或草稿，要梳理或制作第一版可点击 demo。", "work": ["shape", "select-block", "build"], "checks": ["critique", "web-review"]},
+    "flow-review": {"when": "有页面、截图或代码，用户完成主任务时卡住，或希望做体验评审。", "work": ["critique"], "checks": ["web-review"]},
+    "consistency": {"when": "多个页面或同类组件逐渐不一致，需要梳理或统一。", "work": ["critique", "extract"], "checks": ["ui-audit", "web-review"]},
+    "demo-ready": {"when": "即将演示，需要检查一次从入口到结果的真实任务及异常分支。", "work": ["harden"], "checks": ["web-review", "try-task"]},
+    "code-review": {"when": "明确要求从 Web 源码核对实际交互行为或无障碍规范。", "work": [], "checks": ["web-review"]},
+    "motion": {"when": "明确关注点按、拖拽、弹层等微交互手感。Emil 是可选扩展。", "work": ["motion-detail"], "checks": ["web-review"]}
+  },
+  "roles": {
+    "general": {"when": "角色未知或与选择无关。", "focus": "围绕用户明确的任务给出结果。"},
+    "maker": {"when": "第一次做 demo 的产品、运营或其他非设计同学。", "focus": "用用户要做的事情说明界面选择，把结果写成可试用的任务。", "checks": ["try-task"]},
+    "designer": {"when": "负责组件或设计一致性的人。", "focus": "优先以现有设计系统解释差异，标明组件和状态。", "work": ["extract"]},
+    "engineer": {"when": "实现、修复或审查 Web 交互的人。", "focus": "给出源文件位置、触发条件和可验证的结果。", "checks": ["web-review"]},
+    "presenter": {"when": "负责演示、售前或交付讲解的人。", "focus": "给出起始数据、成功信号和可恢复的演示路径。", "checks": ["try-task"]}
+  },
+  "states": {
+    "first-use": {"when": "最终用户首次进入，包括没有任何数据时。", "focus": "入口、空状态中的首个动作、完成后的确认。", "checks": ["try-task"]},
+    "returning": {"when": "已有数据，回访或高频操作。", "focus": "保留上下文，快速找到上次工作，重复操作有可预期的结果。"},
+    "recovery": {"when": "提交中、网络慢、失败后重试或返回修改。", "focus": "等待有反馈，重复操作不产生重复结果，修正时保留可保留的输入。", "work": ["harden"]},
+    "restricted": {"when": "只读、权限不足或需要他人协作。", "focus": "用户能区分可做和受限的动作，并知道如何继续。", "work": ["harden"]}
+  }
+}

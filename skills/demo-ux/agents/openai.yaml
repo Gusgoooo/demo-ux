@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demo 体验教练"
+  short_description: "用 Design ContextGo 管理组件一致性，按场景组合界面设计与交互检查"
+  default_prompt: "用 $demo-ux 帮我做一个新同事第一次打开就能独立完成主任务的 Web demo。"
